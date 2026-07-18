@@ -104,14 +104,15 @@ void loop() {
   humidity = HT.readHumidity();
   tempC = HT.readTemperature();
 
-  if (tempC <= 30){
+  if (tempC >= 30){
    // led controls here
     analogWrite(PIN_RED, 17);
     analogWrite(PIN_GREEN, 249);
     analogWrite(PIN_BLUE, 32);
   }
 
-  else if (tempC >= 25){
+  /* 
+  else if (tempC <= 25){
   // Led controls here
   analogWrite(PIN_RED, 249);
   analogWrite(PIN_GREEN, 226);
@@ -126,6 +127,8 @@ void loop() {
   analogWrite(PIN_GREEN, 226);
   analogWrite(PIN_BLUE, 17);
   }
+
+  */
 
   MQ131.sample();
 
